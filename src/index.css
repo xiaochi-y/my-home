@@ -1,132 +1,65 @@
 @import "tailwindcss";
-/* ========== 1. 盒模型统一 ========== */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+
+@theme {
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --color-paper: #f4f1ec;
+  --color-card: #fbfaf7;
+  --color-ink: #45413c;
+  --color-ink-soft: #6f6961;
+  --color-ink-mute: #9a938a;
+  --color-line: #e6e0d6;
+
+  --color-sage: #93a58f;
+  --color-sage-soft: #dfe6dc;
+  --color-sage-deep: #6a7c67;
+
+  --color-rose: #c9a9a2;
+  --color-rose-soft: #f1e4e0;
+  --color-rose-deep: #9a7168;
+
+  --color-mist: #9fb0bc;
+  --color-mist-soft: #e2e8ed;
+  --color-mist-deep: #63798a;
+
+  --color-sand: #cbb89d;
+  --color-sand-soft: #f0e9dd;
+  --color-sand-deep: #8c7554;
+
+  --color-lilac: #aca3b8;
+  --color-lilac-soft: #e8e4ee;
+  --color-lilac-deep: #766a87;
+
+  --radius-soft: 0.875rem;
+  --radius-card: 1.25rem;
+
+  --shadow-soft: 0 1px 2px rgba(69, 65, 60, 0.04),
+    0 8px 24px -12px rgba(69, 65, 60, 0.12);
+  --shadow-lift: 0 2px 4px rgba(69, 65, 60, 0.05),
+    0 18px 34px -16px rgba(69, 65, 60, 0.2);
 }
 
-/* ========== 2. 基础变量 ========== */
-:root {
-  /* 颜色 */
-  --color-primary: #3b82f6;
-  --color-primary-hover: #2563eb;
-  --color-text: #1f2937;
-  --color-text-secondary: #6b7280;
-  --color-border: #e5e7eb;
-  --color-bg: #ffffff;
-  --color-bg-gray: #f9fafb;
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-  /* 圆角 */
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  body {
+    @apply bg-paper font-sans text-ink;
+    line-height: 1.6;
+  }
 
-  /* 阴影 */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-
-  /* 间距 */
-  --spacing-xs: 4px;
-  --spacing-sm: 8px;
-  --spacing-md: 16px;
-  --spacing-lg: 24px;
-  --spacing-xl: 32px;
-
-  /* 字体 */
-  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
-  --font-size-sm: 12px;
-  --font-size-md: 14px;
-  --font-size-lg: 16px;
-  --font-size-xl: 20px;
+  ::selection {
+    background-color: var(--color-sage-soft);
+    color: var(--color-ink);
+  }
 }
 
-/* ========== 3. 页面基础 ========== */
-html,
-body,
-#root {
-  height: 100%;
-  width: 100%;
-}
-
-body {
-  font-family: var(--font-family);
-  font-size: var(--font-size-md);
-  color: var(--color-text);
-  background-color: var(--color-bg);
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
-
-/* ========== 4. 元素重置 ========== */
-ul,
-ol {
-  list-style: none;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-a:hover {
-  color: var(--color-primary);
-}
-
-img,
-video {
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
-
-button {
-  font-family: inherit;
-  font-size: inherit;
-  cursor: pointer;
-  border: none;
-  background: none;
-  outline: none;
-}
-
-input,
-textarea,
-select {
-  font-family: inherit;
-  font-size: inherit;
-  outline: none;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  padding: var(--spacing-xs) var(--spacing-sm);
-  transition: border-color 0.2s ease;
-}
-
-input:focus,
-textarea:focus,
-select:focus {
-  border-color: var(--color-primary);
-}
-
-table {
-  border-collapse: collapse;
-  border-spacing: 0;
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-/* ========== 5. 滚动条美化 ========== */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
@@ -134,10 +67,10 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 3px;
+  background: var(--color-line);
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: var(--color-sand);
 }
