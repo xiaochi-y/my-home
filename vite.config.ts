@@ -5,7 +5,7 @@ import tailwindcss from "@tailwindcss/vite"; // 引入插件
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/my-home/',
+  base: '/',
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
